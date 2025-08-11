@@ -1,0 +1,126 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pet Adoption Website</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .hidden { display: none; }
+    .pet { border: 1px solid #ccc; padding: 10px; margin: 10px; display: inline-block; width: 200px; text-align: center; }
+    img { width: 150px; height: 150px; object-fit: cover; }
+    button { padding: 5px 10px; margin-top: 10px; }
+    input, textarea { display: block; width: 300px; margin: 10px 0; padding: 5px; }
+  </style>
+</head>
+<body>
+
+  <!-- HOME PAGE -->
+  <section id="home">
+    <h1>Adopt a Pet</h1>
+    <div class="pet">
+      <img src="https://www.purina.in/sites/default/files/2023-05/feast.png" alt="Cat">
+      <h3>Whiskers</h3>
+      <p>Type: Cat</p>
+      <button onclick="viewDetails('Whiskers','Cat',2,'Persian','Loves sleeping all day','https://www.purina.in/sites/default/files/2023-05/feast.png')">View Details</button>
+    </div>
+    <div class="pet">
+      <img src="https://rukminim2.flixcart.com/image/704/844/l071d3k0/poster/q/u/k/medium-cute-dogs-cute-puppies-pomeranian-fulffy-dog-golden-original-imagcf8wgyxqkeuf.jpeg?q=90&crop=false" alt="Dog">
+      <h3>Buddy</h3>
+      <p>Type: Dog</p>
+      <button onclick="viewDetails('Buddy','Dog',4,'Beagle','Can fetch for hours','https://rukminim2.flixcart.com/image/704/844/l071d3k0/poster/q/u/k/medium-cute-dogs-cute-puppies-pomeranian-fulffy-dog-golden-original-imagcf8wgyxqkeuf.jpeg?q=90&crop=false')">View Details</button>
+    </div>
+  </section>
+
+  <!-- DETAILS PAGE -->
+  <section id="details" class="hidden">
+    <h1 id="petName"></h1>
+    <img id="petImage" alt="Pet Image">
+    <p id="petType"></p>
+    <p id="petAge"></p>
+    <p id="petBreed"></p>
+    <p id="petFact"></p>
+    <button onclick="showAdoptForm()">Adopt Me</button>
+    <button onclick="goHome()">Back</button>
+  </section>
+
+  <!-- ADOPTION FORM PAGE -->
+  <section id="adopt" class="hidden">
+    <h1>Adoption Form</h1>
+    <form onsubmit="submitForm(event)">
+      <label>Name:</label>
+      <input type="text" id="name" required>
+      <label>Email:</label>
+      <input type="email" id="email" required>
+      <label>Reason for Adoption:</label>
+      <textarea id="reason" required></textarea>
+      <button type="submit">Submit Adoption Request</button>
+    </form>
+    <button onclick="goDetails()">Back</button>
+  </section>
+
+  <!-- CONFIRMATION PAGE -->
+  <section id="confirmation" class="hidden">
+    <h1>Adoption Request Submitted!</h1>
+    <p id="confPetName"></p>
+    <p id="confApplicantName"></p>
+    <p id="confRequestNumber"></p>
+    <p id="confRandomFact"></p>
+    <button onclick="goHome()">Back to Home</button>
+  </section>
+
+  <script>
+    let selectedPet = {};
+    let applicant = {};
+
+    function viewDetails(name, type, age, breed, fact, image) {
+      selectedPet = { name, type, age, breed, fact, image };
+      document.getElementById("petName").innerText = selectedPet.name;
+      document.getElementById("petImage").src = selectedPet.image;
+      document.getElementById("petType").innerText = "Type: " + selectedPet.type;
+      document.getElementById("petAge").innerText = "Age: " + selectedPet.age + " years";
+      document.getElementById("petBreed").innerText = "Breed: " + selectedPet.breed;
+      document.getElementById("petFact").innerText = "Fun Fact: " + selectedPet.fact;
+      showSection("details");
+    }
+
+    function showAdoptForm() {
+      showSection("adopt");
+    }
+
+    function submitForm(e) {
+      e.preventDefault();
+      applicant = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        reason: document.getElementById("reason").value
+      };
+      const facts = [
+        "Dogs can learn over 100 words!",
+        "Cats sleep for around 70% of their lives.",
+        "Beagles have an amazing sense of smell.",
+        "Persian cats are one of the oldest cat breeds."
+      ];
+      document.getElementById("confPetName").innerText = "Pet: " + selectedPet.name;
+      document.getElementById("confApplicantName").innerText = "Applicant: " + applicant.name;
+      document.getElementById("confRequestNumber").innerText = "Request ID: #" + Math.floor(Math.random() * 100000);
+      document.getElementById("confRandomFact").innerText = "Random Fact: " + facts[Math.floor(Math.random() * facts.length)];
+      showSection("confirmation");
+    }
+
+    function showSection(sectionId) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(sectionId).classList.remove("hidden");
+    }
+
+    function goHome() {
+      showSection("home");
+    }
+
+    function goDetails() {
+      showSection("details");
+    }
+  </script>
+
+</body>
+</html>
